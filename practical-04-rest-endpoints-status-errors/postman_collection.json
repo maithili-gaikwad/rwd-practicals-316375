@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Practical 04 - Status Codes and Error Handling",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "200 OK - Get All Tasks",
+      "request": { "method": "GET", "url": "http://localhost:3004/api/tasks" }
+    },
+    {
+      "name": "201 Created - Create Task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Write API docs\",\"priority\":\"high\"}" },
+        "url": "http://localhost:3004/api/tasks"
+      }
+    },
+    {
+      "name": "400 Bad Request - Missing Title",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"priority\":\"low\"}" },
+        "url": "http://localhost:3004/api/tasks"
+      }
+    },
+    {
+      "name": "409 Conflict - Duplicate Task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Design API endpoints\",\"priority\":\"high\"}" },
+        "url": "http://localhost:3004/api/tasks"
+      }
+    },
+    {
+      "name": "404 Not Found - Missing Task",
+      "request": { "method": "GET", "url": "http://localhost:3004/api/tasks/999" }
+    },
+    {
+      "name": "204 No Content - Delete Task",
+      "request": { "method": "DELETE", "url": "http://localhost:3004/api/tasks/2" }
+    },
+    {
+      "name": "500 Internal Server Error",
+      "request": { "method": "GET", "url": "http://localhost:3004/api/simulate-error" }
+    }
+  ]
+}

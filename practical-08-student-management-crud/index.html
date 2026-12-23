@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 08 - Student Management REST API</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #222; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, button { padding: 8px 10px; font-size: 14px; }
+    button { background: #1f6feb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .del { background: #cf222e; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #d0d7de; padding: 9px; text-align: left; }
+    th { background: #f6f8fa; }
+  </style>
+</head>
+<body>
+  <h1>Student Management CRUD (REST API)</h1>
+  <form id="studentForm">
+    <input id="name" placeholder="Student Name" required>
+    <input id="branch" placeholder="Branch (CO/IF)" value="CO" required>
+    <input id="semester" type="number" placeholder="Semester" value="6" required>
+    <input id="marks" type="number" placeholder="Marks" required>
+    <button type="submit">Add Student</button>
+  </form>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Branch</th><th>Semester</th><th>Marks</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    const rowsEl = document.getElementById("rows");
+
+    async function loadStudents() {
+      const res = await fetch("/api/students");
+      const json = await res.json();
+      rowsEl.innerHTML = json.data
+        .map(
+          (s) =>
+            `<tr>
+              <td>${s.id}</td><td>${s.name}</td><td>${s.branch}</td><td>${s.semester}</td><td>${s.marks}</td>
+              <td>
+                <button onclick="addBonus(${s.id}, '${s.name.replace(/'/g, "")}', '${s.branch}', ${s.semester}, ${s.marks})">+2 Marks</button>
+                <button class="del" onclick="removeStudent(${s.id})">Delete</button>
+              </td>
+            </tr>`
+        )
+        .join("");
+    }
+
+    document.getElementById("studentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await fetch("/api/students", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("name").value,
+          branch: document.getElementById("branch").value,
+          semester: Number(document.getElementById("semester").value),
+          marks: Number(document.getElementById("marks").value)
+        })
+      });
+      e.target.reset();
+      loadStudents();
+    });
+
+    async function addBonus(id, name, branch, semester, marks) {
+      await fetch(`/api/students/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, branch, semester, marks: Math.min(100, marks + 2) })
+      });
+      loadStudents();
+    }
+
+    async function removeStudent(id) {
+      await fetch(`/api/students/${id}`, { method: "DELETE" });
+      loadStudents();
+    }
+
+    loadStudents();
+  </script>
+</body>
+</html>

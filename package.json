@@ -1,0 +1,9 @@
+{
+  "name": "rwd-practicals-316375",
+  "version": "1.0.0",
+  "description": "MSBTE Semester 6 (K Scheme) 316375 RESTful Web Designing and Internet Data Exchange Practicals and Micro-Project",
+  "private": true,
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

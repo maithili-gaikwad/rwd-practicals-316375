@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<college department="Computer Engineering" semester="6">
+  <student>
+    <rollNo>101</rollNo>
+    <name>Aarav Kulkarni</name>
+    <branch>CO</branch>
+    <marks>88</marks>
+    <email>aarav.k@college.edu</email>
+  </student>
+  <student>
+    <rollNo>102</rollNo>
+    <name>Sneha Patil</name>
+    <branch>CO</branch>
+    <marks>92</marks>
+    <email>sneha.p@college.edu</email>
+  </student>
+  <student>
+    <rollNo>103</rollNo>
+    <name>Rohan Deshmukh</name>
+    <branch>IF</branch>
+    <marks>79</marks>
+    <email>rohan.d@college.edu</email>
+  </student>
+  <student>
+    <rollNo>104</rollNo>
+    <name>Priya Joshi</name>
+    <branch>CO</branch>
+    <marks>85</marks>
+    <email>priya.j@college.edu</email>
+  </student>
+</college>

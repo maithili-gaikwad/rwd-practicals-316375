@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Practical 01 - HTTP Methods",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Items",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3001/api/items"
+      }
+    },
+    {
+      "name": "GET Single Item",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3001/api/items/1"
+      }
+    },
+    {
+      "name": "POST Create Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Marker\",\"price\":25}"
+        },
+        "url": "http://localhost:3001/api/items"
+      }
+    },
+    {
+      "name": "PUT Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Spiral Notebook\",\"price\":85}"
+        },
+        "url": "http://localhost:3001/api/items/1"
+      }
+    },
+    {
+      "name": "DELETE Item",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3001/api/items/2"
+      }
+    }
+  ]
+}

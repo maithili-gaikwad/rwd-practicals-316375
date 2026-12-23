@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Book Management REST API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Library Book Management System</h1>
+    <p>RESTful Web Service with SQLite DAO, JSON/XML Representations &amp; AJAX Client</p>
+  </header>
+
+  <main>
+    <section class="stats" id="stats">
+      <div class="stat-card"><span id="totalBooks">0</span><label>Total Books</label></div>
+      <div class="stat-card"><span id="availableBooks">0</span><label>Available</label></div>
+      <div class="stat-card"><span id="checkedOutBooks">0</span><label>Checked Out</label></div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Book</h2>
+      <form id="bookForm">
+        <input id="title" placeholder="Book Title" required>
+        <input id="author" placeholder="Author" required>
+        <input id="category" placeholder="Category (e.g. API Design)" required>
+        <input id="isbn" placeholder="ISBN" required>
+        <select id="available">
+          <option value="true">Available</option>
+          <option value="false">Checked Out</option>
+        </select>
+        <button type="submit">Add Book</button>
+      </form>
+      <div id="formMsg" class="msg"></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Search title, author, or ISBN...">
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+        </select>
+        <select id="availabilityFilter">
+          <option value="">All Status</option>
+          <option value="true">Available Only</option>
+          <option value="false">Checked Out Only</option>
+        </select>
+        <button type="button" id="xmlBtn" class="secondary">Preview XML</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>ISBN</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookTable"></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="xmlPanel" hidden>
+      <div class="xml-header">
+        <h2>XML Representation (/api/books?format=xml)</h2>
+        <button type="button" id="closeXmlBtn" class="secondary">Close</button>
+      </div>
+      <pre id="xmlOutput"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Library Book Management REST API",
+    "version": "1.0.0",
+    "description": "RESTful API for managing library books, search filters, availability updates, and JSON/XML representations."
+  },
+  "servers": [{ "url": "http://localhost:3020" }],
+  "paths": {
+    "/api/books": {
+      "get": {
+        "summary": "List and search library books (supports JSON and XML)",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "available", "in": "query", "schema": { "type": "string", "enum": ["true", "false"] } },
+          { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["json", "xml"] } }
+        ],
+        "responses": { "200": { "description": "List of books" } }
+      },
+      "post": {
+        "summary": "Add a new book record",
+        "responses": {
+          "201": { "description": "Book created" },
+          "400": { "description": "Validation error" },
+          "409": { "description": "Duplicate ISBN" }
+        }
+      }
+    },
+    "/api/books/{id}": {
+      "get": { "summary": "Get book by ID", "responses": { "200": { "description": "Book record" }, "404": { "description": "Not found" } } },
+      "put": { "summary": "Update book record", "responses": { "200": { "description": "Updated book" }, "404": { "description": "Not found" } } },
+      "delete": { "summary": "Delete book record", "responses": { "200": { "description": "Deleted" }, "404": { "description": "Not found" } } }
+    },
+    "/api/books/{id}/availability": {
+      "patch": { "summary": "Update or toggle book availability status", "responses": { "200": { "description": "Availability updated" }, "404": { "description": "Not found" } } }
+    },
+    "/api/stats": {
+      "get": { "summary": "Get library statistics", "responses": { "200": { "description": "Library summary metrics" } } }
+    }
+  }
+}

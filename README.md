@@ -1,0 +1,32 @@
+# RESTful Web Designing & Internet Data Exchange Practicals & Micro-Project (316375)
+
+MSBTE Semester 6 (K Scheme) — **RESTful Web Designing and Internet Data Exchange (Course Code: 316375)** practicals (1–16) and the **Library Book Management REST API** micro-project implemented with Node.js, Express.js, SQLite, JSON/XML, and AJAX/Fetch API.
+
+## Setup
+```bash
+npm install
+```
+
+## Micro-Project
+- **Library Book Management REST API (SQLite DAO + JSON/XML Negotiation + HATEOAS + Web Dashboard + OpenAPI + Automated Tests):** [README.md](microproject-library-book-rest-api/README.md) · [server.js](microproject-library-book-rest-api/server.js) · [bookDao.js](microproject-library-book-rest-api/bookDao.js) · [test_api.js](microproject-library-book-rest-api/test_api.js)
+
+## List of Practicals
+
+| Sr. No. | LLO | Practical Title | Files |
+| :---: | :---: | :--- | :--- |
+| 1 | LLO 1.1 | Create and test GET, POST, PUT, DELETE requests using Postman/cURL | [practical_01_http_methods.md](practical-01-http-methods-curl-postman/practical_01_http_methods.md), [server.js](practical-01-http-methods-curl-postman/server.js), [curl_commands.txt](practical-01-http-methods-curl-postman/curl_commands.txt), [postman_collection.json](practical-01-http-methods-curl-postman/postman_collection.json) |
+| 2 | LLO 2.1 | Create, read and parse JSON and XML student data | [practical_02_json_xml.md](practical-02-json-xml-student-data/practical_02_json_xml.md), [students.json](practical-02-json-xml-student-data/students.json), [students.xml](practical-02-json-xml-student-data/students.xml), [parse_data.js](practical-02-json-xml-student-data/parse_data.js) |
+| 3 | LLO 3.1 | Consume a REST API using Fetch API and display data on a web page | [practical_03_fetch_api.md](practical-03-fetch-api-consumer/practical_03_fetch_api.md), [server.js](practical-03-fetch-api-consumer/server.js), [index.html](practical-03-fetch-api-consumer/index.html) |
+| 4 | LLO 4.1 | REST API endpoints with request/response body, status codes and error handling | [practical_04_status_errors.md](practical-04-rest-endpoints-status-errors/practical_04_status_errors.md), [server.js](practical-04-rest-endpoints-status-errors/server.js), [postman_collection.json](practical-04-rest-endpoints-status-errors/postman_collection.json) |
+| 5 | LLO 5.1 | Design REST resources and datasets for Student Management System | [practical_05_resource_design.md](practical-05-rest-resource-design-sms/practical_05_resource_design.md), [resources_schema.json](practical-05-rest-resource-design-sms/resources_schema.json), [server.js](practical-05-rest-resource-design-sms/server.js) |
+| 6 | LLO 6.1 | Addressable REST URIs and stateless HTTP communication | [practical_06_uri_stateless.md](practical-06-uri-addressability-statelessness/practical_06_uri_stateless.md), [server.js](practical-06-uri-addressability-statelessness/server.js), [stateless_demo.js](practical-06-uri-addressability-statelessness/stateless_demo.js) |
+| 7 | LLO 7.1 | Student and customer resource representations in JSON and XML | [practical_07_representations.md](practical-07-resource-representations-json-xml/practical_07_representations.md), [server.js](practical-07-resource-representations-json-xml/server.js), [index.html](practical-07-resource-representations-json-xml/index.html) |
+| 8 | LLO 8.1 | Read-only and read/write REST services (Student Management CRUD) | [practical_08_student_crud.md](practical-08-student-management-crud/practical_08_student_crud.md), [server.js](practical-08-student-management-crud/server.js), [index.html](practical-08-student-management-crud/index.html) |
+| 9 | LLO 9.1 | Connected REST resources (Student–Course) with HATEOAS hyperlinks | [practical_09_connected_resources.md](practical-09-connected-resources-hateoas/practical_09_connected_resources.md), [server.js](practical-09-connected-resources-hateoas/server.js), [index.html](practical-09-connected-resources-hateoas/index.html) |
+| 10 | LLO 10.1 | Send GET and POST requests to a REST API using AJAX without page reload | [practical_10_ajax_get_post.md](practical-10-ajax-get-post/practical_10_ajax_get_post.md), [server.js](practical-10-ajax-get-post/server.js), [index.html](practical-10-ajax-get-post/index.html) |
+| 11 | LLO 11.1 | Receive REST API responses using AJAX and display dynamically | [practical_11_ajax_dynamic.md](practical-11-ajax-dynamic-response/practical_11_ajax_dynamic.md), [server.js](practical-11-ajax-dynamic-response/server.js), [index.html](practical-11-ajax-dynamic-response/index.html) |
+| 12 | LLO 12.1 | Fetch JSON data via AJAX, parse it, and display selected data in HTML | [practical_12_ajax_json_parse.md](practical-12-ajax-parse-json-html/practical_12_ajax_json_parse.md), [server.js](practical-12-ajax-parse-json-html/server.js), [index.html](practical-12-ajax-parse-json-html/index.html) |
+| 13 | LLO 13.1 | Basic API platform architecture (Client, API Gateway, Server, Database) | [practical_13_api_platform.md](practical-13-api-platform-architecture/practical_13_api_platform.md), [server.js](practical-13-api-platform-architecture/server.js), [index.html](practical-13-api-platform-architecture/index.html) |
+| 14 | LLO 14.1 | Database CRUD operations using the Data Access Object (DAO) pattern | [practical_14_dao_pattern.md](practical-14-dao-pattern-sqlite/practical_14_dao_pattern.md), [db.js](practical-14-dao-pattern-sqlite/db.js), [studentDao.js](practical-14-dao-pattern-sqlite/studentDao.js), [server.js](practical-14-dao-pattern-sqlite/server.js), [demo_dao.js](practical-14-dao-pattern-sqlite/demo_dao.js) |
+| 15 | LLO 15.1 | API creation, OpenAPI documentation, testing, versioning and retirement | [practical_15_api_lifecycle.md](practical-15-api-lifecycle-versioning/practical_15_api_lifecycle.md), [server.js](practical-15-api-lifecycle-versioning/server.js), [openapi.json](practical-15-api-lifecycle-versioning/openapi.json), [postman_collection.json](practical-15-api-lifecycle-versioning/postman_collection.json), [index.html](practical-15-api-lifecycle-versioning/index.html) |
+| 16 | LLO 16.1 | RESTful API-based AI Assistant for user queries | [practical_16_ai_assistant.md](practical-16-ai-rest-api-assistant/practical_16_ai_assistant.md), [assistantEngine.js](practical-16-ai-rest-api-assistant/assistantEngine.js), [server.js](practical-16-ai-rest-api-assistant/server.js), [index.html](practical-16-ai-rest-api-assistant/index.html) |

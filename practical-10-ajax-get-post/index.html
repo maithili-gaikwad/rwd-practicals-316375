@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 10 - AJAX GET and POST</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 780px; margin: 32px auto; padding: 0 16px; color: #222; }
+    .banner { background: #eef6ff; border: 1px solid #b6d4fe; padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; font-size: 14px; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, button { padding: 8px 10px; font-size: 14px; }
+    input#text { flex: 1; min-width: 240px; }
+    button { background: #1f6feb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { border: 1px solid #d0d7de; padding: 10px 12px; border-radius: 4px; margin-bottom: 8px; }
+    #log { font-size: 13px; color: #555; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h1>AJAX GET &amp; POST Without Page Reload</h1>
+  <div class="banner">Page loaded once at: <strong id="loadedAt"></strong></div>
+  <form id="noteForm">
+    <input id="author" placeholder="Your Name" required>
+    <input id="text" placeholder="Write a note..." required>
+    <button type="submit">Send POST via AJAX</button>
+    <button type="button" id="refreshBtn">Send GET via AJAX</button>
+  </form>
+  <div id="log">Ready.</div>
+  <ul id="noteList"></ul>
+
+  <script>
+    document.getElementById("loadedAt").textContent = new Date().toLocaleTimeString();
+    const listEl = document.getElementById("noteList");
+    const logEl = document.getElementById("log");
+
+    function loadNotes() {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", "/api/notes", true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            const payload = JSON.parse(xhr.responseText);
+            listEl.innerHTML = payload.notes
+              .map((n) => `<li><strong>#${n.id} ${n.author}:</strong> ${n.text}</li>`)
+              .join("");
+            logEl.textContent = `AJAX GET /api/notes -> HTTP ${xhr.status} (${payload.count} notes loaded without reload)`;
+          } else {
+            logEl.textContent = `GET failed with HTTP ${xhr.status}`;
+          }
+        }
+      };
+      xhr.send();
+    }
+
+    document.getElementById("noteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const author = document.getElementById("author").value;
+      const text = document.getElementById("text").value;
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/notes", true);
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 201) {
+            document.getElementById("text").value = "";
+            logEl.textContent = `AJAX POST /api/notes -> HTTP ${xhr.status} Created`;
+            loadNotes();
+          } else {
+            logEl.textContent = `POST failed: HTTP ${xhr.status}`;
+          }
+        }
+      };
+      xhr.send(JSON.stringify({ author, text }));
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadNotes);
+    loadNotes();
+  </script>
+</body>
+</html>

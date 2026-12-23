@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Library Book Management REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "List All Books (JSON)", "request": { "method": "GET", "url": "http://localhost:3020/api/books" } },
+    { "name": "List All Books (XML)", "request": { "method": "GET", "url": "http://localhost:3020/api/books?format=xml" } },
+    { "name": "Search Books", "request": { "method": "GET", "url": "http://localhost:3020/api/books?q=RESTful&available=true" } },
+    {
+      "name": "Add Book",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Node.js Design Patterns\",\"author\":\"Mario Casciaro\",\"category\":\"Web Development\",\"isbn\":\"978-1839214110\",\"available\":true}"
+        },
+        "url": "http://localhost:3020/api/books"
+      }
+    },
+    {
+      "name": "Update Availability",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"available\":false}" },
+        "url": "http://localhost:3020/api/books/1/availability"
+      }
+    },
+    { "name": "Library Stats", "request": { "method": "GET", "url": "http://localhost:3020/api/stats" } },
+    { "name": "Delete Book", "request": { "method": "DELETE", "url": "http://localhost:3020/api/books/1" } }
+  ]
+}

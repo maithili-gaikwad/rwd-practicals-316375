@@ -1,0 +1,46 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Catalog Management API",
+    "version": "2.0.0",
+    "description": "Demonstrates API creation, documentation, versioning, deprecation, and retirement."
+  },
+  "servers": [
+    { "url": "http://localhost:3015" }
+  ],
+  "paths": {
+    "/api/v0/products": {
+      "get": {
+        "summary": "Retired v0 endpoint",
+        "deprecated": true,
+        "responses": {
+          "410": { "description": "API version v0 has been retired" }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "summary": "List products (v1 - Deprecated)",
+        "deprecated": true,
+        "responses": {
+          "200": { "description": "Returns v1 product format with Deprecation and Sunset headers" }
+        }
+      }
+    },
+    "/api/v2/products": {
+      "get": {
+        "summary": "List products (v2 - Active)",
+        "responses": {
+          "200": { "description": "Returns enriched v2 product format with currency and stock status" }
+        }
+      },
+      "post": {
+        "summary": "Create a product in v2",
+        "responses": {
+          "201": { "description": "Product created" },
+          "400": { "description": "Validation error" }
+        }
+      }
+    }
+  }
+}

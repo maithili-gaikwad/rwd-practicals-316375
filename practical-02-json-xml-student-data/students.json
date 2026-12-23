@@ -1,0 +1,34 @@
+{
+  "department": "Computer Engineering",
+  "semester": 6,
+  "students": [
+    {
+      "rollNo": 101,
+      "name": "Aarav Kulkarni",
+      "branch": "CO",
+      "marks": 88,
+      "email": "aarav.k@college.edu"
+    },
+    {
+      "rollNo": 102,
+      "name": "Sneha Patil",
+      "branch": "CO",
+      "marks": 92,
+      "email": "sneha.p@college.edu"
+    },
+    {
+      "rollNo": 103,
+      "name": "Rohan Deshmukh",
+      "branch": "IF",
+      "marks": 79,
+      "email": "rohan.d@college.edu"
+    },
+    {
+      "rollNo": 104,
+      "name": "Priya Joshi",
+      "branch": "CO",
+      "marks": 85,
+      "email": "priya.j@college.edu"
+    }
+  ]
+}

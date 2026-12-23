@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Practical 15 - API Lifecycle & Versioning",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Retired v0 Endpoint (410 Gone)",
+      "request": { "method": "GET", "url": "http://localhost:3015/api/v0/products" }
+    },
+    {
+      "name": "Deprecated v1 Endpoint (200 + Sunset Header)",
+      "request": { "method": "GET", "url": "http://localhost:3015/api/v1/products" }
+    },
+    {
+      "name": "Active v2 Endpoint (GET)",
+      "request": { "method": "GET", "url": "http://localhost:3015/api/v2/products" }
+    },
+    {
+      "name": "Active v2 Endpoint (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Webcam\",\"price\":1800,\"inStock\":true}" },
+        "url": "http://localhost:3015/api/v2/products"
+      }
+    },
+    {
+      "name": "OpenAPI Specification",
+      "request": { "method": "GET", "url": "http://localhost:3015/api/docs" }
+    }
+  ]
+}

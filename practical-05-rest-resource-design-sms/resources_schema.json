@@ -1,0 +1,32 @@
+{
+  "application": "Student Management System",
+  "baseUri": "/api",
+  "resources": [
+    {
+      "name": "Departments",
+      "uri": "/api/departments",
+      "itemUri": "/api/departments/{departmentId}",
+      "attributes": ["id", "code", "name", "hod"],
+      "methods": ["GET", "POST"]
+    },
+    {
+      "name": "Students",
+      "uri": "/api/students",
+      "itemUri": "/api/students/{studentId}",
+      "attributes": ["id", "rollNo", "name", "departmentId", "semester", "cgpa"],
+      "methods": ["GET", "POST", "PUT", "DELETE"]
+    },
+    {
+      "name": "Department Students (Sub-resource)",
+      "uri": "/api/departments/{departmentId}/students",
+      "attributes": ["id", "rollNo", "name", "semester", "cgpa"],
+      "methods": ["GET"]
+    },
+    {
+      "name": "Attendance Records",
+      "uri": "/api/students/{studentId}/attendance",
+      "attributes": ["studentId", "month", "presentDays", "totalDays", "percentage"],
+      "methods": ["GET", "POST"]
+    }
+  ]
+}

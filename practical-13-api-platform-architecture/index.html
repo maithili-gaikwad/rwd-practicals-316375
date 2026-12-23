@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 13 - API Platform Architecture</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; color: #222; }
+    .arch { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    .box { flex: 1; min-width: 150px; border: 2px solid #1f6feb; border-radius: 6px; padding: 12px; text-align: center; background: #f0f6ff; }
+    .arrow { font-weight: bold; font-size: 20px; color: #555; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    input, button { padding: 8px 10px; font-size: 14px; }
+    button { background: #1f6feb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; padding: 14px; overflow-x: auto; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>API Platform Architecture &amp; Live Request Trace</h1>
+  <div class="arch">
+    <div class="box"><strong>Client</strong><br>Browser / Mobile</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box"><strong>API Gateway</strong><br>Auth, Rate Limit, Trace</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box"><strong>App Server</strong><br>Business Logic</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box"><strong>Database</strong><br>SQLite Storage</div>
+  </div>
+  <div class="controls">
+    <input id="apiKey" value="rwd-demo-key-123" placeholder="X-API-Key">
+    <button id="getBtn">GET /api/orders</button>
+    <button id="postBtn">POST Sample Order</button>
+  </div>
+  <pre id="out"></pre>
+
+  <script>
+    const keyEl = document.getElementById("apiKey");
+    const outEl = document.getElementById("out");
+
+    async function sendGet() {
+      const res = await fetch("/api/orders", { headers: { "X-API-Key": keyEl.value } });
+      const data = await res.json();
+      outEl.textContent = JSON.stringify({ status: res.status, rateRemaining: res.headers.get("X-RateLimit-Remaining"), body: data }, null, 2);
+    }
+
+    async function sendPost() {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-API-Key": keyEl.value },
+        body: JSON.stringify({ customer: "Rohan", item: "API Design Guide", amount: 550 })
+      });
+      const data = await res.json();
+      outEl.textContent = JSON.stringify({ status: res.status, rateRemaining: res.headers.get("X-RateLimit-Remaining"), body: data }, null, 2);
+    }
+
+    document.getElementById("getBtn").addEventListener("click", sendGet);
+    document.getElementById("postBtn").addEventListener("click", sendPost);
+    sendGet();
+  </script>
+</body>
+</html>

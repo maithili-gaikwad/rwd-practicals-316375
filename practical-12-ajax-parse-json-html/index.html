@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 12 - Parse JSON with AJAX and Display Selected Data</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #222; }
+    .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    select, input, button { padding: 7px 10px; font-size: 14px; }
+    button { background: #1f6feb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .summary { background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #d0d7de; padding: 9px; text-align: left; }
+    th { background: #f6f8fa; }
+  </style>
+</head>
+<body>
+  <h1>JSON Parsing &amp; Selective Display using AJAX</h1>
+  <div class="controls">
+    <label>Branch:
+      <select id="branchFilter">
+        <option value="">All</option>
+        <option value="CO">CO</option>
+        <option value="IF">IF</option>
+      </select>
+    </label>
+    <label>Min RWD Marks:
+      <input id="minMarks" type="number" value="0" min="0" max="100" style="width: 70px;">
+    </label>
+    <label><input type="checkbox" id="showEmail"> Show Email</label>
+    <button id="loadBtn">Fetch &amp; Parse JSON</button>
+  </div>
+  <div class="summary" id="summary"></div>
+  <table>
+    <thead id="tableHead"></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    const branchEl = document.getElementById("branchFilter");
+    const minEl = document.getElementById("minMarks");
+    const emailEl = document.getElementById("showEmail");
+    const summaryEl = document.getElementById("summary");
+    const headEl = document.getElementById("tableHead");
+    const bodyEl = document.getElementById("tableBody");
+
+    function fetchAndRender() {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", "/api/results", true);
+      xhr.onload = function () {
+        if (xhr.status !== 200) return;
+        const parsed = JSON.parse(xhr.responseText);
+        const branch = branchEl.value;
+        const minRwd = Number(minEl.value || 0);
+        const includeEmail = emailEl.checked;
+
+        const selected = parsed.results
+          .filter((item) => (!branch || item.student.branch === branch) && item.scores.rwd >= minRwd)
+          .map((item) => {
+            const total = item.scores.rwd + item.scores.mad + item.scores.nis;
+            const avg = (total / 3).toFixed(2);
+            return {
+              seatNo: item.seatNo,
+              name: item.student.name,
+              branch: item.student.branch,
+              email: item.student.email,
+              rwd: item.scores.rwd,
+              percentage: avg,
+              status: item.status
+            };
+          });
+
+        summaryEl.textContent = `${parsed.examination} (Sem ${parsed.semester}) — Displaying ${selected.length} of ${parsed.results.length} records`;
+
+        headEl.innerHTML = `<tr>
+          <th>Seat No</th><th>Student Name</th><th>Branch</th>
+          ${includeEmail ? "<th>Email</th>" : ""}
+          <th>RWD Marks</th><th>Average (%)</th><th>Status</th>
+        </tr>`;
+
+        bodyEl.innerHTML = selected
+          .map(
+            (r) =>
+              `<tr>
+                <td>${r.seatNo}</td><td>${r.name}</td><td>${r.branch}</td>
+                ${includeEmail ? `<td>${r.email}</td>` : ""}
+                <td>${r.rwd}</td><td>${r.percentage}%</td><td>${r.status}</td>
+              </tr>`
+          )
+          .join("");
+      };
+      xhr.send();
+    }
+
+    document.getElementById("loadBtn").addEventListener("click", fetchAndRender);
+    branchEl.addEventListener("change", fetchAndRender);
+    minEl.addEventListener("input", fetchAndRender);
+    emailEl.addEventListener("change", fetchAndRender);
+    fetchAndRender();
+  </script>
+</body>
+</html>
